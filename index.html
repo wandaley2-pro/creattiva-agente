@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creattiva Agent - Ultimate Edition</title>
+    <title>Creattiva Agent - Standalone Edition</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
@@ -14,10 +14,6 @@
         .message-bubble { max-width: 85%; padding: 1.2rem; border-radius: 1.2rem; font-size: 0.95rem; line-height: 1.6; position: relative; }
         .ai-msg { background: white; border: 1px solid #e2e8f0; color: #1e293b; border-bottom-left-radius: 4px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
         .user-msg { background: #db2777; color: white; margin-left: auto; border-bottom-right-radius: 4px; }
-        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; position: relative; }
-        .status-dot.working { background: #f59e0b; }
-        .status-dot.working::after { content: ''; position: absolute; width: 100%; height: 100%; background: #f59e0b; border-radius: 50%; animation: pulse 1s infinite; }
-        @keyframes pulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2.5); opacity: 0; } }
         .brand-logo-container { width: 56px; height: 56px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #fce7f3; flex-shrink: 0; }
         .brand-logo-img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -58,13 +54,12 @@
                 <div class="flex items-center gap-4 mb-8">
                     <div class="brand-logo-container">
                         <img src="https://www.fieracreattiva.it/bergamo/wp-content/uploads/sites/2/2023/12/logo-creattiva-bergamo.png" 
-                             alt="Logo" 
-                             class="brand-logo-img" 
+                             alt="Logo" class="brand-logo-img"
                              onerror="this.onerror=null; this.outerHTML='<div class=\'w-full h-full bg-pink-600 text-white flex items-center justify-center font-black text-2xl\'>C</div>';">
                     </div>
                     <div>
                         <h1 class="font-bold text-slate-800 text-lg leading-tight">Creattiva Agent</h1>
-                        <p class="text-[11px] text-pink-600 font-bold uppercase tracking-widest">Ultimate Edition</p>
+                        <p class="text-[11px] text-pink-600 font-bold uppercase tracking-widest">Standalone Edition</p>
                     </div>
                 </div>
 
@@ -74,7 +69,7 @@
                         <select id="platform" class="w-full bg-transparent text-sm font-bold text-slate-700 outline-none">
                             <option value="Instagram">Instagram / Facebook</option>
                             <option value="TikTok">TikTok / Reels</option>
-                            <option value="Newsletter">Newsletter</option>
+                            <option value="LinkedIn">LinkedIn</option>
                         </select>
                     </div>
 
@@ -90,7 +85,7 @@
                     <div class="mt-6 pt-6 border-t border-slate-100">
                         <div class="bg-pink-50/50 p-4 rounded-2xl border border-pink-100">
                             <label class="block text-[10px] font-bold text-pink-700 uppercase tracking-widest mb-2">Note (Task Attuale)</label>
-                            <textarea id="extra-notes" rows="4" placeholder="Es. Promuovi lo sconto fiera, sii molto breve, usa tono ironico..." 
+                            <textarea id="extra-notes" rows="4" placeholder="Es. Promuovi lo sconto fiera, sii molto breve..." 
                                 class="w-full p-2 bg-transparent text-xs outline-none resize-none italic text-slate-600"></textarea>
                         </div>
                     </div>
@@ -108,8 +103,8 @@
         <main class="chat-area">
             <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 shadow-sm z-10">
                 <div class="flex items-center gap-3">
-                    <div class="status-dot" id="status-dot"></div>
-                    <span id="ai-status" class="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Inizializzazione...</span>
+                    <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                    <span id="ai-status" class="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Sistema Locale Attivo</span>
                 </div>
                 <div class="flex gap-2">
                     <span id="history-badge" class="px-3 py-1 bg-slate-100 rounded-full text-[10px] font-bold text-slate-400">0 Messaggi in Memoria</span>
@@ -117,10 +112,18 @@
             </header>
 
             <div id="chat-box" class="flex-1 overflow-y-auto p-8 space-y-6 no-scrollbar pb-32">
-                <!-- Messaggi renderizzati qui -->
+                <div class="flex justify-start">
+                    <div class="message-bubble ai-msg shadow-sm">
+                        Ciao! 👋 Sono l'Agente Creattiva in modalità Locale. <br><br>
+                        Se hai inserito la tua <b>API Key</b> nel codice, sono pronto a lavorare! Scegli un'azione qui sotto: 
+                        <br><br><b>1. Testo:</b> Scrivi il brief e premi la freccia nera.
+                        <br><b>2. Reference:</b> Clicca la lente viola per cercare link sul web.
+                        <br><b>3. Visual:</b> Clicca l'icona rosa per generare un concept immagine.
+                    </div>
+                </div>
             </div>
 
-            <!-- Area Input (Assoluta sul fondo per stare sempre visibile) -->
+            <!-- Area Input -->
             <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-white via-white to-transparent">
                 <div class="max-w-4xl mx-auto">
                     <div class="flex items-end gap-2 bg-white border border-slate-200 shadow-2xl rounded-[2rem] p-2 focus-within:ring-4 focus-within:ring-pink-50 focus-within:border-pink-300 transition-all">
@@ -129,15 +132,12 @@
                             oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'"></textarea>
                         
                         <div class="flex gap-2 p-1">
-                            <!-- Tasto Visual Search -->
                             <button onclick="executeAction('visual-search')" id="btn-search" class="w-12 h-12 bg-violet-100 text-violet-600 rounded-full flex items-center justify-center hover:bg-violet-600 hover:text-white transition-all group relative" title="Cerca Reference Web">
                                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                             </button>
-                            <!-- Tasto Genera Immagine -->
                             <button onclick="executeAction('image-gen')" id="btn-image" class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center hover:bg-rose-600 hover:text-white transition-all group relative" title="Genera Concept Immagine">
                                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a2 2 0 00-1.96 1.414l-.718 2.154a2 2 0 01-3.792 0l-.718-2.154a2 2 0 00-1.96-1.414l-2.387.477a2 2 0 00-1.022.547"></path></svg>
                             </button>
-                            <!-- Tasto Copy (Standard) -->
                             <button onclick="executeAction('copy-gen')" id="btn-copy" class="w-14 h-14 bg-slate-900 text-white rounded-[1.6rem] flex items-center justify-center hover:bg-pink-600 transition-all shadow-lg active:scale-95" title="Scrivi Copy">
                                 <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
                             </button>
@@ -148,25 +148,15 @@
         </main>
     </div>
 
-    <!-- Firebase e Logica Applicativa -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot, collection, query, addDoc, serverTimestamp, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <script>
+        // === INSERISCI QUI LA TUA API KEY DI GOOGLE GEMINI ===
+        const apiKey = "AIzaSyAa1LHzj3NvOF0mF3nylqN84KB0_HOR6Bg"; 
+        // =====================================================
 
-        // Configurazione
-        const apiKey = "AIzaSyAa1LHzj3NvOF0mF3nylqN84KB0_HOR6Bg";
         const PASS_KEY = "Creattiva";
         
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'creattiva-ultimate';
-
         // Stato Globale
         let memoryDocs = [];
-        let unsubscribe = null;
         let failedAttempts = 0;
         let isBlocked = false;
         let blockTimer = null;
@@ -181,7 +171,7 @@
 
             if (input.value === PASS_KEY) {
                 failedAttempts = 0;
-                document.getElementById('lock-screen').style.opacity = '0';
+                document.getElementById('lock-screen').style.opacity = '0'; 
                 setTimeout(() => {
                     document.getElementById('lock-screen').style.display = 'none';
                     document.getElementById('app-content').classList.remove('hidden');
@@ -225,103 +215,57 @@
             }
         };
 
-        // Regola 3: Autenticazione Firebase
-        const initSystem = async () => {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-                
-                onAuthStateChanged(auth, (user) => {
-                    if (user) {
-                        document.getElementById('ai-status').innerText = "Sistema Connesso";
-                        startFirestoreSync(); // Avvia sync solo se autenticato
-                    }
-                });
-            } catch (error) {
-                console.error("Errore Auth:", error);
-            }
-        };
-
-        // Regola 1 & 2: Sincronizzazione Dati Corretta
-        function startFirestoreSync() {
-            const msgRef = collection(db, 'artifacts', appId, 'public', 'data', 'messages');
-            
-            unsubscribe = onSnapshot(msgRef, (snapshot) => {
-                const chatBox = document.getElementById('chat-box');
-                chatBox.innerHTML = '';
-                
-                // Ordina in memoria (Niente orderBy su Firestore per evitare errori di indice)
-                memoryDocs = snapshot.docs.map(d => ({id: d.id, ...d.data()}));
-                memoryDocs.sort((a,b) => (a.timestamp?.seconds || 0) - (b.timestamp?.seconds || 0));
-
-                document.getElementById('history-badge').innerText = `${memoryDocs.length} Messaggi`;
-
-                if(memoryDocs.length === 0) {
-                    chatBox.innerHTML = `
-                        <div class="flex justify-start">
-                            <div class="message-bubble ai-msg shadow-sm">
-                                Ciao! 👋 Sono l'Ultimate Agent. Scegli un'azione qui sotto: 
-                                <br><br><b>1. Testo:</b> Scrivi il brief e premi la freccia nera.
-                                <br><b>2. Reference:</b> Clicca la lente viola per cercare link sul web.
-                                <br><b>3. Visual:</b> Clicca l'icona rosa per generare un concept immagine.
-                            </div>
-                        </div>`;
-                }
-
-                memoryDocs.forEach(msg => renderMessage(msg));
-                chatBox.scrollTop = chatBox.scrollHeight;
-
-            }, (error) => {
-                console.error("Firestore Error:", error);
-            });
-        }
-
-        // Renderer UI dei Messaggi
-        function renderMessage(msg) {
+        // Funzione per aggiornare la chat a schermo
+        function renderChat() {
             const chatBox = document.getElementById('chat-box');
-            const isUser = msg.role === 'user';
-            const wrapper = document.createElement('div');
-            wrapper.className = `flex ${isUser ? 'justify-end' : 'justify-start'} mb-6`;
-
-            let extraHtml = '';
-            
-            // Rendering specifico per tipo di output
-            if (!isUser) {
-                if (msg.mode === 'visual-search' && msg.sources?.length > 0) {
-                    extraHtml += `
-                        <div class="mt-4 pt-3 border-t border-slate-100">
-                            <p class="text-[9px] font-black text-violet-500 uppercase tracking-widest mb-2">Reference Trovate:</p>
-                            <div class="flex flex-col gap-2">
-                                ${msg.sources.map(s => `
-                                    <a href="${s.uri}" target="_blank" class="text-xs bg-violet-50 text-violet-700 p-2 rounded-lg border border-violet-100 hover:bg-violet-100 truncate flex items-center gap-2">
-                                        🔗 ${s.title || 'Visita Sito'}
-                                    </a>`).join('')}
-                            </div>
-                        </div>`;
-                }
-                if (msg.mode === 'image-gen' && msg.imageUrl) {
-                    extraHtml += `<div class="mt-3"><img src="${msg.imageUrl}" class="w-full rounded-xl shadow-md border border-slate-200"></div>`;
-                }
+            // Mantieni il messaggio di benvenuto se vuoto
+            if(memoryDocs.length > 0) {
+                chatBox.innerHTML = '';
             }
-
-            const bubble = document.createElement('div');
-            bubble.className = `message-bubble ${isUser ? 'user-msg' : 'ai-msg'} shadow-sm group`;
             
-            let headerBadge = '';
-            if (!isUser && msg.mode) {
-                const badgeColor = msg.mode === 'visual-search' ? 'text-violet-500' : (msg.mode === 'image-gen' ? 'text-rose-500' : 'text-pink-500');
-                headerBadge = `<span class="text-[9px] font-black ${badgeColor} uppercase tracking-widest block mb-2">${msg.mode.replace('-', ' ')}</span>`;
-            }
+            document.getElementById('history-badge').innerText = `${memoryDocs.length} Messaggi`;
 
-            // Tasto copia per messaggi AI
-            let copyBtn = !isUser ? `<button onclick="navigator.clipboard.writeText(\`${msg.text.replace(/`/g, "'")}\`)" class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 p-1.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-500 transition-opacity"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>` : '';
+            memoryDocs.forEach(msg => {
+                const isUser = msg.role === 'user';
+                const wrapper = document.createElement('div');
+                wrapper.className = `flex ${isUser ? 'justify-end' : 'justify-start'} mb-6`;
 
-            bubble.innerHTML = `${headerBadge}<p class="whitespace-pre-wrap">${msg.text}</p>${extraHtml}${copyBtn}`;
-            wrapper.appendChild(bubble);
-            chatBox.appendChild(wrapper);
+                let extraHtml = '';
+                
+                if (!isUser) {
+                    if (msg.mode === 'visual-search' && msg.sources?.length > 0) {
+                        extraHtml += `
+                            <div class="mt-4 pt-3 border-t border-slate-100">
+                                <p class="text-[9px] font-black text-violet-500 uppercase tracking-widest mb-2">Reference Trovate:</p>
+                                <div class="flex flex-col gap-2">
+                                    ${msg.sources.map(s => `
+                                        <a href="${s.uri}" target="_blank" class="text-xs bg-violet-50 text-violet-700 p-2 rounded-lg border border-violet-100 hover:bg-violet-100 truncate flex items-center gap-2">
+                                            🔗 ${s.title || 'Visita Sito'}
+                                        </a>`).join('')}
+                                </div>
+                            </div>`;
+                    }
+                    if (msg.mode === 'image-gen' && msg.imageUrl) {
+                        extraHtml += `<div class="mt-3"><img src="${msg.imageUrl}" class="w-full rounded-xl shadow-md border border-slate-200"></div>`;
+                    }
+                }
+
+                const bubble = document.createElement('div');
+                bubble.className = `message-bubble ${isUser ? 'user-msg' : 'ai-msg'} shadow-sm group`;
+                
+                let headerBadge = '';
+                if (!isUser && msg.mode) {
+                    const badgeColor = msg.mode === 'visual-search' ? 'text-violet-500' : (msg.mode === 'image-gen' ? 'text-rose-500' : 'text-pink-500');
+                    headerBadge = `<span class="text-[9px] font-black ${badgeColor} uppercase tracking-widest block mb-2">${msg.mode.replace('-', ' ')}</span>`;
+                }
+
+                let copyBtn = !isUser ? `<button onclick="navigator.clipboard.writeText(\`${msg.text.replace(/`/g, "'")}\`)" class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 p-1.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-500 transition-opacity"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>` : '';
+
+                bubble.innerHTML = `${headerBadge}<p class="whitespace-pre-wrap">${msg.text}</p>${extraHtml}${copyBtn}`;
+                wrapper.appendChild(bubble);
+                chatBox.appendChild(wrapper);
+            });
+            chatBox.scrollTop = chatBox.scrollHeight;
         }
 
         // Funzione API con Exponential Backoff
@@ -346,7 +290,20 @@
         window.executeAction = async (mode) => {
             const input = document.getElementById('user-input');
             const text = input.value.trim();
-            if (!text || !auth.currentUser) return;
+            if (!text) return;
+
+            // Controllo API Key
+            if (apiKey === "") {
+                memoryDocs.push({ role: 'user', text: text });
+                memoryDocs.push({ 
+                    role: 'model', 
+                    mode: 'ERRORE SISTEMA',
+                    text: "⚠️ **ATTENZIONE:** Non hai inserito la API Key nel codice.\n\nDato che hai aperto il file dal tuo Desktop, l'agente non è più collegato al mio server. Per generare contenuti devi ottenere una API Key gratuita da Google AI Studio e inserirla alla riga 174 del codice sorgente." 
+                });
+                renderChat();
+                input.value = '';
+                return;
+            }
 
             const platform = document.getElementById('platform').value;
             const framework = document.getElementById('framework').value;
@@ -356,7 +313,6 @@
             const btnCopy = document.getElementById('btn-copy');
             const btnSearch = document.getElementById('btn-search');
             const btnImage = document.getElementById('btn-image');
-            const statusDot = document.getElementById('status-dot');
             const statusTxt = document.getElementById('ai-status');
 
             const oldCopyHtml = btnCopy.innerHTML;
@@ -364,31 +320,29 @@
             const oldImageHtml = btnImage.innerHTML;
 
             [btnCopy, btnSearch, btnImage].forEach(b => b.disabled = true);
-            statusDot.classList.add('working');
             statusTxt.innerText = "Elaborazione in corso...";
             
             if(mode === 'copy-gen') btnCopy.innerHTML = '<div class="loader"></div>';
             if(mode === 'visual-search') btnSearch.innerHTML = '<div class="loader loader-dark"></div>';
             if(mode === 'image-gen') btnImage.innerHTML = '<div class="loader loader-dark"></div>';
 
+            // Salva messaggio utente
+            memoryDocs.push({ role: 'user', text: text });
+            renderChat();
+            
             input.value = '';
             input.style.height = 'auto';
 
             try {
-                const msgRef = collection(db, 'artifacts', appId, 'public', 'data', 'messages');
-                await addDoc(msgRef, { role: 'user', text: text, timestamp: serverTimestamp() });
-
                 let aiText = "";
                 let sources = [];
                 let imageUrl = null;
 
-                // Estrai la storia recente (max 10) in un formato utile per Gemini, escludendo immagini
+                // Estrai la storia recente per dare contesto all'IA
                 const chatHistoryForAPI = memoryDocs.slice(-10)
                     .map(m => ({ role: m.role, parts: [{ text: m.text }] }));
-                chatHistoryForAPI.push({ role: 'user', parts: [{ text: text }] });
 
                 if (mode === 'image-gen') {
-                    // Chiamata Imagen 4.0
                     const imgResponse = await fetchWithBackoff(`https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -400,7 +354,6 @@
                     imageUrl = `data:image/png;base64,${imgResponse.predictions[0].bytesBase64Encoded}`;
                     aiText = "Ecco una proposta visiva basata sulla tua richiesta.";
                 } else {
-                    // Chiamata Gemini (Testo o Ricerca)
                     let systemPrompt = "";
                     let tools = [];
 
@@ -424,7 +377,7 @@
                         })
                     });
 
-                    aiText = textResponse.candidates?.[0]?.content?.parts?.[0]?.text || "Impossibile generare contenuto.";
+                    aiText = textResponse.candidates?.[0]?.content?.parts?.[0]?.text || "Nessuna risposta dal server.";
                     
                     if (mode === 'visual-search') {
                         sources = textResponse.candidates?.[0]?.groundingMetadata?.groundingAttributions?.map(a => ({ 
@@ -434,51 +387,48 @@
                     }
                 }
 
-                // Salva Risposta su Firestore
-                await addDoc(msgRef, {
+                // Salva risposta AI
+                memoryDocs.push({
                     role: 'model',
                     text: aiText,
                     mode: mode,
                     sources: sources,
-                    imageUrl: imageUrl,
-                    timestamp: serverTimestamp()
+                    imageUrl: imageUrl
                 });
+
+                renderChat();
 
             } catch (err) {
                 console.error("Errore Generazione:", err);
-                const chatBox = document.getElementById('chat-box');
-                chatBox.innerHTML += `<div class="text-center text-xs text-red-500 my-4">Si è verificato un errore di rete. L'agente ha riprovato ma senza successo.</div>`;
+                memoryDocs.push({
+                    role: 'model',
+                    mode: 'ERRORE SISTEMA',
+                    text: "Errore di connessione o API Key non valida. Controlla la console per i dettagli."
+                });
+                renderChat();
             } finally {
-                // Restore UI
                 [btnCopy, btnSearch, btnImage].forEach(b => b.disabled = false);
                 btnCopy.innerHTML = oldCopyHtml;
                 btnSearch.innerHTML = oldSearchHtml;
                 btnImage.innerHTML = oldImageHtml;
-                statusDot.classList.remove('working');
-                statusTxt.innerText = "Sistema Connesso";
+                statusTxt.innerText = "Sistema Locale Attivo";
             }
         };
 
-        window.clearChat = async () => {
-            if (!confirm("Sei sicuro di voler svuotare il database della chat?")) return;
-            const q = collection(db, 'artifacts', appId, 'public', 'data', 'messages');
-            const snapshot = await getDocs(q);
-            const deletePromises = snapshot.docs.map(doc => deleteDoc(doc.ref));
-            await Promise.all(deletePromises);
+        window.clearChat = () => {
+            if (!confirm("Sei sicuro di voler svuotare la chat?")) return;
+            memoryDocs = [];
+            document.getElementById('chat-box').innerHTML = '';
+            renderChat();
         };
 
-        // Listeners
         document.getElementById('access-key').addEventListener('keypress', (e) => { if(e.key === 'Enter') verifyAccess(); });
         document.getElementById('user-input').addEventListener('keydown', (e) => {
             if (e.key === 'Enter' && !e.shiftKey) { 
                 e.preventDefault(); 
-                executeAction('copy-gen'); // Default invio testuale 
+                executeAction('copy-gen'); 
             }
         });
-
-        // Avvio app
-        initSystem();
-
     </script>
 </body>
 </html>
